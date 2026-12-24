@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Decline Spiral: institutions</title>
 <meta name="description" content="An interactive agent-based model of institutional decline through exit and silence.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5f8a'/%3E%3Crect x='22' y='30' width='14' height='45' fill='white'/%3E%3Crect x='43' y='20' width='14' height='55' fill='white'/%3E%3Crect x='64' y='35' width='14' height='40' fill='white'/%3E%3C/svg%3E">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://storage.ko-fi.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://storage.ko-fi.com https://ko-fi.com; frame-src https://ko-fi.com https://storage.ko-fi.com; connect-src https://ko-fi.com https://storage.ko-fi.com; base-uri 'none'; form-action 'none';">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2318714e'/%3E%3Crect x='22' y='30' width='14' height='45' fill='white'/%3E%3Crect x='43' y='20' width='14' height='55' fill='white'/%3E%3Crect x='64' y='35' width='14' height='40' fill='white'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://storage.ko-fi.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://storage.ko-fi.com https://ko-fi.com; frame-src https://ko-fi.com https://storage.ko-fi.com; connect-src https://ko-fi.com https://storage.ko-fi.com; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="../style.css">
 <script src="../theme.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <header class="site-header">
   <nav class="site-nav" aria-label="Breadcrumb">
     <a href="https://www.meherbejaoui.com/">meherbejaoui.com</a>
@@ -25,7 +26,6 @@
 </header>
 <div class="wrap wrap--wide" id="main">
 
-  <p class="kicker">Simulation · 1 of 3</p>
   <h1>The Decline Spiral</h1>
   <p class="lede">
     A hundred people inside one institution. Each holds a depletable account of trust.
@@ -83,6 +83,13 @@
         </label>
         <input type="range" id="outsideOptions" min="0" max="1" step="0.05" value="0.5">
       </div>
+      <div class="control-row">
+        <label for="skillLink">
+          <span class="label-text">Who gets outside options<span class="info-tip" tabindex="0" aria-label="Who gets outside options: to the left, skill is only useful inside this institution, so the least skilled find it easier to leave. In the middle, chance decides. To the right, skill is in demand elsewhere, so the most skilled can leave."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">To the left, skill is only useful inside this institution, so the least skilled find it easier to leave. In the middle, chance decides. To the right, skill is in demand elsewhere, so the most skilled can leave.</span></span></span>
+          <output id="skillLink-out">most skilled</output>
+        </label>
+        <input type="range" id="skillLink" min="-1" max="1" step="0.1" value="0.7">
+      </div>
       <div class="control-row" style="margin-bottom:0;">
         <label for="initialTrust">
           <span class="label-text">Starting trust<span class="info-tip" tabindex="0" aria-label="Starting trust: how much trust everyone begins with, before any decline happens."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">How much trust everyone begins with, before any decline happens.</span></span></span>
@@ -98,15 +105,18 @@
         <div class="stat"><div class="label">Institutional capacity</div><div class="value" id="stat-capacity">100</div></div>
         <div class="stat"><div class="label">Still here</div><div class="value" id="stat-remaining">100 / 100</div></div>
         <div class="stat"><div class="label">Cumulative exits</div><div class="value" id="stat-exits">0</div></div>
+        <div class="stat"><div class="label">Avg. skill, still here</div><div class="value" id="stat-skill-here">50</div></div>
+        <div class="stat"><div class="label">Avg. skill, exited</div><div class="value" id="stat-skill-left">&ndash;</div></div>
       </div>
 
       <div id="spiral-banner" class="note" hidden role="status"></div>
 
       <div class="card">
-        <canvas id="agents-canvas" role="img" aria-label="Grid of 100 agents colored by trust level" style="width:100%; height:280px;"></canvas>
+        <canvas id="agents-canvas" role="img" aria-label="Grid of 100 agents colored by trust level and sized by skill" style="width:100%; height:280px;"></canvas>
         <div class="legend">
-          <span><span class="dot" style="background:var(--dot-high)"></span>high trust<span class="info-tip" tabindex="0" aria-label="High trust: this agent's trust in the institution is still relatively intact."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent's trust in the institution is still relatively intact.</span></span></span>
-          <span><span class="dot" style="background:var(--dot-low)"></span>low trust<span class="info-tip" tabindex="0" aria-label="Low trust: this agent's trust has drained close to the point of leaving or speaking up."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent's trust has drained close to the point of leaving or speaking up.</span></span></span>
+          <span><span class="dot" style="background:var(--dot-high); border:1px solid var(--dot-stroke)"></span>high trust<span class="info-tip" tabindex="0" aria-label="High trust: this agent's trust in the institution is still relatively intact."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent's trust in the institution is still relatively intact.</span></span></span>
+          <span><span class="dot" style="background:var(--dot-low); border:1px solid var(--dot-stroke)"></span>low trust<span class="info-tip" tabindex="0" aria-label="Low trust: this agent's trust has drained close to the point of leaving or speaking up."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent's trust has drained close to the point of leaving or speaking up.</span></span></span>
+          <span>larger dot, more skill<span class="info-tip" tabindex="0" aria-label="Larger dot: this agent has more skill, so the institution loses more capacity if they leave."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent has more skill, so the institution loses more capacity if they leave.</span></span></span>
           <span><span class="dot" style="background:var(--dot-exited); opacity:.6"></span>exited<span class="info-tip" tabindex="0" aria-label="Exited: this agent left the institution once trust ran out and an outside option was available."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent left the institution once trust ran out and an outside option was available.</span></span></span>
           <span><span class="dot" style="border:2px solid var(--dot-ring); background:transparent"></span>voiced this round<span class="info-tip" tabindex="0" aria-label="Voiced this round: this agent raised a problem instead of leaving or staying silent."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent raised a problem instead of leaving or staying silent.</span></span></span>
         </div>
@@ -115,8 +125,8 @@
       <div class="card">
         <canvas id="chart-canvas" role="img" aria-label="Line chart of institutional capacity and average trust over time" style="width:100%; height:180px;"></canvas>
         <div class="legend">
-          <span><span class="line" style="border-color:var(--chart-2)"></span>institutional capacity, solid<span class="info-tip" tabindex="0" aria-label="Institutional capacity: the institution's overall ability to self-correct, which falls every time someone exits."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The institution's overall ability to self-correct, which falls every time someone exits.</span></span></span>
-          <span><span class="line dashed" style="border-color:var(--dot-high)"></span>average trust, dashed<span class="info-tip" tabindex="0" aria-label="Average trust: the average trust level among agents still inside the institution."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The average trust level among agents still inside the institution.</span></span></span>
+          <span><span class="line" style="border-color:var(--chart-1)"></span>institutional capacity, solid<span class="info-tip" tabindex="0" aria-label="Institutional capacity: the institution's overall ability to self-correct, which falls every time someone exits, and falls further when that person is more skilled."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The institution's overall ability to self-correct, which falls every time someone exits, and falls further when that person is more skilled.</span></span></span>
+          <span><span class="line dashed" style="border-color:var(--chart-2)"></span>average trust, dashed<span class="info-tip" tabindex="0" aria-label="Average trust: the average trust level among agents still inside the institution."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The average trust level among agents still inside the institution.</span></span></span>
         </div>
       </div>
     </div>
@@ -130,15 +140,28 @@
     somewhere else to go) or voice the problem. Voice is heard with the probability you set
     on the responsiveness slider: heard voice repairs a little trust and a little capacity;
     ignored voice costs trust with nothing gained. Every exit permanently removes a slice of
-    the institution's capacity to self-correct: the mechanism that makes this a spiral rather
+    the institution's capacity to self-correct, which later repairs cannot win back: the mechanism that makes this a spiral rather
     than a steady state, since fewer people left with standing to fix things means faster
     decline for whoever remains.
+  </p>
+  <p>
+    People also differ in skill, and an exit costs more capacity when the person is more
+    skilled. The model does not assume that the most capable leave first. You decide who
+    has somewhere else to go. That matters because the evidence depends on
+    the job market: in a survey of United States federal executives, expertise specific to an
+    agency went with a weaker intention to leave when outside options were few, and a slightly
+    stronger one when they were plentiful
+    (<a href="https://doi.org/10.1093/jopart/mus044">Bertelli and Lewis 2013</a>). The survey
+    inspired the slider; the model is not fitted to it, and the size of the skill effect is
+    an assumption.
   </p>
   <p>
     Try pushing responsiveness to zero and watch how quickly voice becomes indistinguishable
     from silence. Try raising the share with outside options and watch the same decline
     pressure produce a much faster spiral: capacity fails not because pressure increased, but
-    because the people most able to leave did.
+    because the people able to leave did. Then keep everything else the same, press Reset, and
+    move "Who gets outside options" from one end to the other. A similar number of people can
+    leave, but the institution loses far more when they are the most skilled.
   </p>
 
   <p class="back-link"><a href="../">&larr; Back to institutions</a></p>
@@ -146,8 +169,8 @@
   <div class="site-footer">
     Built and maintained by <a href="https://www.meherbejaoui.com/">Meher Bejaoui</a>.
     Source on <a href="https://github.com/meherbejaoui/institutions">GitHub</a>.
-    Code <a href="../LICENSE">GPLv3</a> · Content <a href="../LICENSE-CONTENT.md">CC BY-NC-SA 4.0</a>.
-    <a href="https://www.meherbejaoui.com/contact/">Contact</a> · <a href="https://www.meherbejaoui.com/terms/">Terms &amp; Privacy</a>.
+    Code <a href="../LICENSE">GPLv3</a> | Content <a href="../LICENSE-CONTENT.md">CC BY-NC-SA 4.0</a>.
+    <a href="https://www.meherbejaoui.com/contact/">Contact</a> | <a href="https://www.meherbejaoui.com/terms/">Terms &amp; Privacy</a>.
   </div>
 
 </div>

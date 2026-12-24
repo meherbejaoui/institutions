@@ -32,6 +32,7 @@
       localStorage.setItem(KEY, next);
       apply(next);
       label();
+      window.dispatchEvent(new Event("themechange"));
     });
   });
 })();

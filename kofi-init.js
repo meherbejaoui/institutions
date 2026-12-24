@@ -22,22 +22,15 @@
     btn.style.display = "flex";
     btn.style.alignItems = "center";
     btn.style.gap = "8px";
-    btn.style.borderRadius = "999px";
+    btn.style.borderRadius = "var(--radius)";
     btn.style.border = "none";
     btn.style.padding = "12px 16px";
     btn.style.fontFamily = "var(--sans)";
     btn.style.fontSize = "14px";
     btn.style.fontWeight = "500";
-    // Dark navy on the #00b9fe brand blue: ~6.7:1 contrast, passes WCAG AA.
-    // (The reference implementations use white text here, which only
-    // measures ~2.24:1 against this background and fails AA -- don't copy
-    // that.) Ko-fi's own widget colors after it loads are outside our
-    // control.
-    btn.style.color = "#0a2a33";
-    btn.style.background = "#00b9fe";
-    btn.style.boxShadow = "0 8px 20px rgba(0,0,0,.25)";
+    btn.style.color = "var(--on-accent)";
+    btn.style.background = "var(--accent)";
     btn.style.cursor = "pointer";
-    btn.style.transition = "transform 150ms ease, box-shadow 150ms ease";
 
     var icon = document.createElement("span");
     icon.setAttribute("aria-hidden", "true");

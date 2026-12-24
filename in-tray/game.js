@@ -127,8 +127,10 @@ class InTrayGame {
     return Object.entries(this.chains).filter(([, c]) => c.resolved);
   }
 
+  // The files deferred more than once, longest chain first.
   longestChains(n) {
     return Object.entries(this.chains)
+      .filter(([, c]) => c.cycle > 1)
       .sort((a, b) => b[1].cycle - a[1].cycle)
       .slice(0, n);
   }
@@ -176,14 +178,14 @@ window.addEventListener("DOMContentLoaded", () => {
     const t = templateById(d.templateId);
     dossierTitle.textContent = t.title;
     dossierMeta.textContent = d.isReissue
-      ? `Reissue, cycle ${d.cycle}, round ${game.round} of ~${ROUNDS}`
-      : `New, round ${game.round} of ~${ROUNDS}`;
+      ? `Reissue, cycle ${d.cycle}`
+      : "New file";
     dossierSummary.textContent = t.summary;
     updateStats();
   }
 
   function updateStats() {
-    roundEl.textContent = Math.min(game.round, ROUNDS);
+    roundEl.textContent = game.round;
     scoreEl.textContent = Math.round(game.careerScore);
     backlogEl.textContent = game.backlogCount;
     pendingEl.textContent = game.pendingCount;
@@ -237,15 +239,17 @@ window.addEventListener("DOMContentLoaded", () => {
     // Longest chain timelines
     const timelineWrap = document.getElementById("d-timelines");
     timelineWrap.innerHTML = "";
-    const longest = game.longestChains(2).filter(([, c]) => c.history.length > 0);
+    const longest = game.longestChains(2);
     if (longest.length === 0) {
-      timelineWrap.innerHTML = "<p><em>No file in this session was deferred more than once: you approved early and often. Play again and try leaning on Refuse or Request Documents to see a chain form.</em></p>";
+      timelineWrap.innerHTML = "<p><em>No file in this session was deferred more than once. Play again and try leaning on Refuse or Request Further Documents to see a chain form.</em></p>";
     }
     for (const [templateId, chain] of longest) {
       const t = templateById(templateId);
       const el = document.createElement("div");
       el.className = "card";
-      const steps = chain.history.map((h) => `<div class="tl-step"><span class="tl-round">Round ${h.round}</span><span class="tl-action">${actionLabel(h.action)}</span></div><span class="tl-arrow">&rarr;</span>`).join("");
+      // The approval that closed a file is drawn as the final step below.
+      const deferrals = chain.history.filter((h) => h.action !== "approve");
+      const steps = deferrals.map((h) => `<div class="tl-step"><span class="tl-round">Round ${h.round}</span><span class="tl-action">${actionLabel(h.action)}</span></div><span class="tl-arrow">&rarr;</span>`).join("");
       const finalStep = chain.resolved
         ? `<div class="tl-step tl-final"><span class="tl-round">Round ${chain.resolvedRound}</span><span class="tl-action">${chain.blamed ? "Approved, later flagged" : "Approved, cleared"}</span></div>`
         : `<div class="tl-step tl-open"><span class="tl-round">&ndash;</span><span class="tl-action">Still open at session end</span></div>`;
@@ -298,7 +302,7 @@ function drawDurationChart(canvas, durations) {
 
   if (durations.length === 0) {
     ctx.fillStyle = muted;
-    ctx.font = "12px sans-serif";
+    ctx.font = "13px Overpass, sans-serif";
     ctx.fillText("No cleared files this session.", pad.l + 8, pad.t + plotH / 2);
     return;
   }
@@ -325,7 +329,7 @@ function drawDurationChart(canvas, durations) {
   });
 
   ctx.fillStyle = muted;
-  ctx.font = "11px sans-serif";
+  ctx.font = "12px Overpass, sans-serif";
   ctx.fillText("0", pad.l - 2, pad.t + plotH + 14);
   ctx.fillText(String(maxD) + " rounds", pad.l + plotW - 50, pad.t + plotH + 14);
 }

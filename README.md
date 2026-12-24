@@ -12,8 +12,8 @@ alongside the main site at [meherbejaoui.github.io](https://github.com/meherbeja
 - **[`simulation/`](simulation/)**: The Decline Spiral. An agent-based model where a
   hundred agents hold a depletable account of trust; departures remove the capacity the
   institution needed to self-correct, feeding the next round of decline. Sliders control
-  decline pressure, whether voice is actually heard, and how many agents have somewhere
-  else to go.
+  decline pressure, whether voice is actually heard, how many agents have somewhere else to
+  go, and whether those are the most or the least skilled.
 - **[`in-tray/`](in-tray/)**: a playable desk simulation. Approve, refuse, or request
   further documents on a stream of synthetic administrative dossiers, under a hidden payoff
   structure that rewards deferral. The session debrief turns your own choices into a
@@ -26,8 +26,7 @@ alongside the main site at [meherbejaoui.github.io](https://github.com/meherbeja
 ## On accuracy
 
 Every citation on this site is checked against a verifiable source before publication; the
-full trail, including one page-range discrepancy across secondary sources, disclosed rather
-than silently resolved, is in [`REFERENCES.md`](REFERENCES.md). The simulation and the game
+full trail is in [`REFERENCES.md`](REFERENCES.md). The simulation and the game
 are illustrative models built to make a mechanism legible; neither is a fitted or validated
 empirical finding, and both say so on their own pages. The In-Tray's dossiers are entirely
 synthetic, invented for the game and not drawn from any real case file.
@@ -35,7 +34,8 @@ synthetic, invented for the game and not drawn from any real case file.
 ## Stack
 
 Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no dependencies,
-deliberately, so the whole site stays inspectable and durable. Served as a GitHub Pages
+deliberately, so the whole site stays inspectable and durable. The look follows the Meher
+Evergreen design system, with its two typefaces, Besley and Overpass, served from `fonts/`. Served as a GitHub Pages
 project site, inheriting the custom domain configured on the main site.
 
 ```
@@ -43,6 +43,7 @@ institutions/
 ├── index.html          landing page
 ├── style.css            shared design system
 ├── theme.js              light/dark toggle
+├── fonts/                Besley and Overpass
 ├── simulation/           project 1
 ├── in-tray/               project 2
 ├── reading-map/           project 3
@@ -65,4 +66,5 @@ then open `http://localhost:8000/`.
 This repository is dual-licensed. Code (HTML, CSS, and JavaScript) is
 licensed under [GPLv3](LICENSE). Written content (this README,
 [`REFERENCES.md`](REFERENCES.md), and the in-page prose across the site) is
-licensed under [CC BY-NC-SA 4.0](LICENSE-CONTENT.md).
+licensed under [CC BY-NC-SA 4.0](LICENSE-CONTENT.md). The typefaces in `fonts/` keep
+their own license, the SIL Open Font License 1.1.

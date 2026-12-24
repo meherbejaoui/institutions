@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The In-Tray: institutions</title>
 <meta name="description" content="A playable desk simulation of why administrative files get deferred instead of decided.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5f8a'/%3E%3Crect x='22' y='30' width='14' height='45' fill='white'/%3E%3Crect x='43' y='20' width='14' height='55' fill='white'/%3E%3Crect x='64' y='35' width='14' height='40' fill='white'/%3E%3C/svg%3E">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://storage.ko-fi.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://storage.ko-fi.com https://ko-fi.com; frame-src https://ko-fi.com https://storage.ko-fi.com; connect-src https://ko-fi.com https://storage.ko-fi.com; base-uri 'none'; form-action 'none';">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2318714e'/%3E%3Crect x='22' y='30' width='14' height='45' fill='white'/%3E%3Crect x='43' y='20' width='14' height='55' fill='white'/%3E%3Crect x='64' y='35' width='14' height='40' fill='white'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://storage.ko-fi.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://storage.ko-fi.com https://ko-fi.com; frame-src https://ko-fi.com https://storage.ko-fi.com; connect-src https://ko-fi.com https://storage.ko-fi.com; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="game.css">
@@ -14,6 +14,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <header class="site-header">
   <nav class="site-nav" aria-label="Breadcrumb">
     <a href="https://www.meherbejaoui.com/">meherbejaoui.com</a>
@@ -27,13 +28,12 @@
 <div class="wrap" id="main">
 
   <section id="screen-start">
-    <p class="kicker">Playable · 2 of 3</p>
     <h1>The In-Tray</h1>
     <p class="lede">You are the desk officer. Files arrive. You decide.</p>
 
     <div class="start-cta">
       <button id="start-btn" class="primary large" type="button">Start your shift</button>
-      <span class="start-cta-hint">About fifteen files, five minutes, no explanation given in advance.</span>
+      <span class="start-cta-hint">Ten files, about five minutes, no explanation given in advance.</span>
     </div>
 
     <p>
@@ -61,8 +61,8 @@
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
     <div class="dossier card">
-      <p class="dossier-meta" id="dossier-meta"></p>
       <h2 class="dossier-title" id="dossier-title"></h2>
+      <p class="dossier-meta" id="dossier-meta"></p>
       <p class="dossier-summary" id="dossier-summary"></p>
     </div>
 
@@ -74,7 +74,6 @@
   </section>
 
   <section id="screen-debrief" hidden>
-    <p class="kicker">Debrief</p>
     <h2 style="margin-top:0">What you just did</h2>
     <p class="lede">Your session, turned back into the evidence a researcher would collect.</p>
 
@@ -131,10 +130,9 @@
     <div class="disclaimer">
       <strong>Epistemic status.</strong> This game demonstrates a payoff structure's logic; it
       does not measure a real institution. The probabilities are designed to make the
-      incentive gradient legible in fifteen rounds, not calibrated to any dataset. Turning this
-      into an empirical claim rather than a demonstration would mean coding real dated document
-      sequences the way <a href="../simulation/">the decline simulation</a>'s companion piece
-      describes, and testing whether the same asymmetry holds.
+      incentive gradient legible in one short session, not calibrated to any dataset. Turning
+      this into an empirical claim rather than a demonstration would mean coding dated document
+      sequences from real administrative records and testing whether the same asymmetry holds.
     </div>
 
     <button id="replay-btn" type="button">Play again</button>
@@ -144,8 +142,8 @@
   <div class="site-footer">
     Built and maintained by <a href="https://www.meherbejaoui.com/">Meher Bejaoui</a>.
     Source on <a href="https://github.com/meherbejaoui/institutions">GitHub</a>.
-    Code <a href="../LICENSE">GPLv3</a> · Content <a href="../LICENSE-CONTENT.md">CC BY-NC-SA 4.0</a>.
-    <a href="https://www.meherbejaoui.com/contact/">Contact</a> · <a href="https://www.meherbejaoui.com/terms/">Terms &amp; Privacy</a>.
+    Code <a href="../LICENSE">GPLv3</a> | Content <a href="../LICENSE-CONTENT.md">CC BY-NC-SA 4.0</a>.
+    <a href="https://www.meherbejaoui.com/contact/">Contact</a> | <a href="https://www.meherbejaoui.com/terms/">Terms &amp; Privacy</a>.
   </div>
 
 </div>

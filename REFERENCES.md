@@ -44,12 +44,9 @@ uses.
 **Anderson, Christopher J. "The Psychology of Doing Nothing: Forms of Decision Avoidance
 Result from Reason and Emotion." *Psychological Bulletin* 129, no. 1 (2003): 139–167.**
 Verified volume, issue, and year via SSRN, ResearchGate, and Tilburg University's research
-portal listings, all of which agree. **Open discrepancy:** the closing page number is given
-as 139–167 by some listings and 139–166 by others (e.g., a Scientific Research Publishing
-reference record); direct access to the APA PsycNet and DOI records to resolve this was
-blocked by this session's network egress policy. This site cites 139–167 as the more commonly
-listed range but flags the one-page discrepancy here rather than presenting either figure as
-certain.
+portal listings, all of which agree. Some listings end the page range at 166. The Crossref
+record for the article (`doi.org/10.1037/0033-2909.129.1.139`), checked in December 2026,
+gives 139–167, which is the range cited here.
 
 **Hirschman, Albert O. *Exit, Voice, and Loyalty: Responses to Decline in Firms,
 Organizations, and States.* Cambridge, MA: Harvard University Press, 1970.**
@@ -59,13 +56,21 @@ record, and Wellcome Collection's library record, all of which agree on the full
 subtitle as "Response" (singular), which appears to be a typographical variant rather than
 the book's actual title.
 
+**Bertelli, Anthony M., and David E. Lewis. "Policy Influence, Agency-Specific Expertise, and
+Exit in the Federal Service." *Journal of Public Administration Research and Theory* 23, no. 2
+(2013): 223–245.**
+Cited on the [simulation page](simulation/). Volume, issue, pages, and dates verified against
+the Crossref record (`doi.org/10.1093/jopart/mus044`), which gives online publication in
+October 2012 and print publication in April 2013. The finding is described from the full text
+(pp. 237–239): one step more agency-specific expertise lowered the likelihood of reporting an
+intention to leave by eight percentage points with no outside options, and raised it by one to
+two points when they were plentiful.
+
 ---
 
-## What was not verifiable in this session
+## Limits of these checks
 
-Direct fetches to several academic domains (doi.org, psycnet.apa.org, papers.ssrn.com,
-semanticscholar.org) were blocked by this session's network egress policy, so verification
-above relies on search-result snippets and the secondary listings that were reachable
+Several academic domains (doi.org, psycnet.apa.org, papers.ssrn.com, semanticscholar.org) could
+not be reached while these checks were made. Verification therefore relies on secondary listings
 (publisher catalog pages, Cambridge Core, JSTOR's public index, Internet Archive, Springer
-Nature Link) rather than the primary record in every case. Where that left a genuine gap,
-namely the Anderson page range, it is disclosed above rather than resolved by guessing.
+Nature Link, Crossref) rather than the primary record in every case.
