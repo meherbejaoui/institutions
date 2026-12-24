@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2318714e'/%3E%3Crect x='22' y='30' width='14' height='45' fill='white'/%3E%3Crect x='43' y='20' width='14' height='55' fill='white'/%3E%3Crect x='64' y='35' width='14' height='40' fill='white'/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://storage.ko-fi.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://storage.ko-fi.com https://ko-fi.com; frame-src https://ko-fi.com https://storage.ko-fi.com; connect-src https://ko-fi.com https://storage.ko-fi.com; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2">
 <script src="../theme.js"></script>
 </head>
 <body>
@@ -62,40 +62,54 @@
         </select>
       </label>
 
+      <div class="shocks" role="group" aria-label="Add a shock">
+        <span class="shocks-title" aria-hidden="true">Add a shock</span>
+        <button id="shock-government" type="button" disabled>New government</button>
+        <button id="shock-freeze" type="button" disabled>Budget freeze</button>
+        <p id="shock-status" role="status">Start a run, then add a shock at any point.</p>
+      </div>
+
       <div class="control-row">
         <label for="declinePressure">
-          <span class="label-text">Systemic decline pressure<span class="info-tip" tabindex="0" aria-label="Systemic decline pressure: how fast trust erodes institution-wide each round, independent of any single person's choices."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">How fast trust erodes institution-wide each round, independent of any single person's choices.</span></span></span>
+          <span class="label-text">Systemic decline pressure<span class="info-tip" role="note" tabindex="0" aria-label="Systemic decline pressure: how fast trust erodes institution-wide each round, independent of any single person's choices."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">How fast trust erodes institution-wide each round, independent of any single person's choices.</span></span></span>
           <output id="declinePressure-out">1</output>
         </label>
         <input type="range" id="declinePressure" min="0.2" max="3" step="0.1" value="1">
       </div>
       <div class="control-row">
         <label for="responsiveness">
-          <span class="label-text">Responsiveness to voice<span class="info-tip" tabindex="0" aria-label="Responsiveness to voice: the chance that raising a problem actually leads to a fix, rather than being ignored."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The chance that raising a problem actually leads to a fix, rather than being ignored.</span></span></span>
+          <span class="label-text">Responsiveness to voice<span class="info-tip" role="note" tabindex="0" aria-label="Responsiveness to voice: the chance that raising a problem actually leads to a fix, rather than being ignored."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The chance that raising a problem actually leads to a fix, rather than being ignored.</span></span></span>
           <output id="responsiveness-out">40%</output>
         </label>
         <input type="range" id="responsiveness" min="0" max="1" step="0.05" value="0.4">
       </div>
       <div class="control-row">
         <label for="outsideOptions">
-          <span class="label-text">Share with an outside option<span class="info-tip" tabindex="0" aria-label="Share with an outside option: the fraction of people who could realistically leave for something else if they wanted to."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The fraction of people who could realistically leave for something else if they wanted to.</span></span></span>
+          <span class="label-text">Share with an outside option<span class="info-tip" role="note" tabindex="0" aria-label="Share with an outside option: the fraction of people who could realistically leave for something else if they wanted to."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The fraction of people who could realistically leave for something else if they wanted to.</span></span></span>
           <output id="outsideOptions-out">50%</output>
         </label>
         <input type="range" id="outsideOptions" min="0" max="1" step="0.05" value="0.5">
       </div>
       <div class="control-row">
         <label for="skillLink">
-          <span class="label-text">Who gets outside options<span class="info-tip" tabindex="0" aria-label="Who gets outside options: to the left, skill is only useful inside this institution, so the least skilled find it easier to leave. In the middle, chance decides. To the right, skill is in demand elsewhere, so the most skilled can leave."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">To the left, skill is only useful inside this institution, so the least skilled find it easier to leave. In the middle, chance decides. To the right, skill is in demand elsewhere, so the most skilled can leave.</span></span></span>
+          <span class="label-text">Who gets outside options<span class="info-tip" role="note" tabindex="0" aria-label="Who gets outside options: to the left, skill is only useful inside this institution, so the least skilled find it easier to leave. In the middle, chance decides. To the right, skill is in demand elsewhere, so the most skilled can leave."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">To the left, skill is only useful inside this institution, so the least skilled find it easier to leave. In the middle, chance decides. To the right, skill is in demand elsewhere, so the most skilled can leave.</span></span></span>
           <output id="skillLink-out">most skilled</output>
         </label>
         <input type="range" id="skillLink" min="-1" max="1" step="0.1" value="0.7">
       </div>
-      <div class="control-row" style="margin-bottom:0;">
+      <div class="control-row">
         <label for="initialTrust">
-          <span class="label-text">Starting trust<span class="info-tip" tabindex="0" aria-label="Starting trust: how much trust everyone begins with, before any decline happens."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">How much trust everyone begins with, before any decline happens.</span></span></span>
+          <span class="label-text">Starting trust<span class="info-tip" role="note" tabindex="0" aria-label="Starting trust: how much trust everyone begins with, before any decline happens. During a run, a change waits for Reset."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">How much trust everyone begins with, before any decline happens. During a run, a change waits for Reset.</span></span></span>
           <output id="initialTrust-out">75</output>
         </label>
         <input type="range" id="initialTrust" min="30" max="95" step="1" value="75">
+      </div>
+      <div class="control-row" style="margin-bottom:0;">
+        <label for="committedTeams">
+          <span class="label-text">Committed people sit in<span class="info-tip" role="note" tabindex="0" aria-label="Committed people sit in: the same 20 committed people, spread over every team or gathered in a few. During a run, a change waits for Reset."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The same 20 committed people, spread over every team or gathered in a few. During a run, a change waits for Reset.</span></span></span>
+          <output id="committedTeams-out">all 10 teams</output>
+        </label>
+        <input type="range" id="committedTeams" min="0" max="4" step="1" value="0">
       </div>
     </div>
 
@@ -104,7 +118,7 @@
         <div class="stat"><div class="label">Round</div><div class="value" id="stat-round">0</div></div>
         <div class="stat"><div class="label">Institutional capacity</div><div class="value" id="stat-capacity">100</div></div>
         <div class="stat"><div class="label">Still here</div><div class="value" id="stat-remaining">100 / 100</div></div>
-        <div class="stat"><div class="label">Cumulative exits</div><div class="value" id="stat-exits">0</div></div>
+        <div class="stat"><div class="label">Teams still working</div><div class="value" id="stat-teams">10 / 10</div></div>
         <div class="stat"><div class="label">Avg. skill, still here</div><div class="value" id="stat-skill-here">50</div></div>
         <div class="stat"><div class="label">Avg. skill, exited</div><div class="value" id="stat-skill-left">&ndash;</div></div>
       </div>
@@ -112,21 +126,23 @@
       <div id="spiral-banner" class="note" hidden role="status"></div>
 
       <div class="card agents-card">
-        <canvas id="agents-canvas" role="img" aria-label="Grid of 100 agents colored by trust level and sized by skill" style="width:100%; height:280px;"></canvas>
+        <canvas id="agents-canvas" role="img" aria-label="Grid of 100 agents in ten rows, one row for each team, colored by trust level and sized by skill. Committed people are squares, and the row of a team that still works is shaded." style="width:100%; height:280px;"></canvas>
         <div class="legend">
-          <span><span class="dot" style="background:var(--dot-high); border:1px solid var(--dot-stroke)"></span>high trust<span class="info-tip" tabindex="0" aria-label="High trust: this agent's trust in the institution is still relatively intact."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent's trust in the institution is still relatively intact.</span></span></span>
-          <span><span class="dot" style="background:var(--dot-low); border:1px solid var(--dot-stroke)"></span>low trust<span class="info-tip" tabindex="0" aria-label="Low trust: this agent's trust has drained close to the point of leaving or speaking up."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent's trust has drained close to the point of leaving or speaking up.</span></span></span>
-          <span>larger dot, more skill<span class="info-tip" tabindex="0" aria-label="Larger dot: this agent has more skill, so the institution loses more capacity if they leave."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent has more skill, so the institution loses more capacity if they leave.</span></span></span>
-          <span><span class="dot" style="background:var(--dot-exited); opacity:.6"></span>exited<span class="info-tip" tabindex="0" aria-label="Exited: this agent left the institution once trust ran out and an outside option was available."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent left the institution once trust ran out and an outside option was available.</span></span></span>
-          <span><span class="dot" style="border:2px solid var(--dot-ring); background:transparent"></span>voiced this round<span class="info-tip" tabindex="0" aria-label="Voiced this round: this agent raised a problem instead of leaving or staying silent."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent raised a problem instead of leaving or staying silent.</span></span></span>
+          <span><span class="dot" style="background:var(--dot-high); border:1px solid var(--dot-stroke)"></span>high trust<span class="info-tip" role="note" tabindex="0" aria-label="High trust: this agent's trust in the institution is still relatively intact."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent's trust in the institution is still relatively intact.</span></span></span>
+          <span><span class="dot" style="background:var(--dot-low); border:1px solid var(--dot-stroke)"></span>low trust<span class="info-tip" role="note" tabindex="0" aria-label="Low trust: this agent's trust has drained close to the point of leaving or speaking up."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent's trust has drained close to the point of leaving or speaking up.</span></span></span>
+          <span>larger, more skill<span class="info-tip" role="note" tabindex="0" aria-label="Larger: this agent has more skill, so the institution loses more capacity if they leave."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent has more skill, so the institution loses more capacity if they leave.</span></span></span>
+          <span><span class="dot square"></span>committed<span class="info-tip" role="note" tabindex="0" aria-label="Committed: this agent is one of 20 committed people. Enough of them in one team can protect it."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent is one of 20 committed people. Enough of them in one team can protect it.</span></span></span>
+          <span><span class="dot band"></span>team still working<span class="info-tip" role="note" tabindex="0" aria-label="Team still working: each row is a team of ten. It still works while at least half its seats are filled and its people keep enough trust."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">Each row is a team of ten. It still works while at least half its seats are filled and its people keep enough trust.</span></span></span>
+          <span><span class="dot" style="background:var(--dot-exited); opacity:.6"></span>exited<span class="info-tip" role="note" tabindex="0" aria-label="Exited: this agent left the institution once trust ran out and an outside option was available."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent left the institution once trust ran out and an outside option was available.</span></span></span>
+          <span><span class="dot" style="border:2px solid var(--dot-ring); background:transparent"></span>voiced this round<span class="info-tip" role="note" tabindex="0" aria-label="Voiced this round: this agent raised a problem instead of leaving or staying silent."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent raised a problem instead of leaving or staying silent.</span></span></span>
         </div>
       </div>
 
       <div class="card chart-card">
-        <canvas id="chart-canvas" role="img" aria-label="Line chart of institutional capacity and average trust over time" style="width:100%; height:180px;"></canvas>
+        <canvas id="chart-canvas" role="img" aria-label="Line chart of institutional capacity and average trust over time, with any shocks marked" style="width:100%; height:180px;"></canvas>
         <div class="legend">
-          <span><span class="line" style="border-color:var(--chart-1)"></span>institutional capacity, solid<span class="info-tip" tabindex="0" aria-label="Institutional capacity: the institution's overall ability to self-correct, which falls every time someone exits, and falls further when that person is more skilled."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The institution's overall ability to self-correct, which falls every time someone exits, and falls further when that person is more skilled.</span></span></span>
-          <span><span class="line dashed" style="border-color:var(--chart-2)"></span>average trust, dashed<span class="info-tip" tabindex="0" aria-label="Average trust: the average trust level among agents still inside the institution."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The average trust level among agents still inside the institution.</span></span></span>
+          <span><span class="line" style="border-color:var(--chart-1)"></span>institutional capacity, solid<span class="info-tip" role="note" tabindex="0" aria-label="Institutional capacity: the institution's overall ability to self-correct, which falls every time someone exits, and falls further when that person is more skilled."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The institution's overall ability to self-correct, which falls every time someone exits, and falls further when that person is more skilled.</span></span></span>
+          <span><span class="line dashed" style="border-color:var(--chart-2)"></span>average trust, dashed<span class="info-tip" role="note" tabindex="0" aria-label="Average trust: the average trust level among agents still inside the institution."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The average trust level among agents still inside the institution.</span></span></span>
         </div>
       </div>
     </div>
@@ -164,6 +180,31 @@
     leave, but the institution loses far more when they are the most skilled.
   </p>
 
+  <h2>Teams and shocks</h2>
+  <p>
+    Each row of the grid is a team of ten, and 20 of the 100 people are committed. At first they
+    are spread out, two in each team, which is too few to change anything. Gather them, and
+    once a team has enough of them it protects itself: raising a problem there is more likely
+    to lead to a fix, and the decline of the rest of the institution no longer speeds up its
+    own. Committed people have no other special trait: they can lose trust and leave like
+    anyone else. The idea comes from Erin Metz McDonnell's study of unusually effective units
+    inside seemingly weak states. Those units gather scarce resources in one place, which helps
+    them stay distinct from what surrounds them
+    (<a href="https://doi.org/10.1177/0003122417705874">McDonnell 2017</a>). How many committed
+    people a team needs, and how far they protect it, are assumptions of this model.
+  </p>
+  <p>
+    Try gathering the 20 in four teams. On the starting settings the spiral comes much later,
+    and in some runs not at all. Then gather them in two: those teams hold, but too few others
+    are protected, and the institution usually spirals sooner than it does with four.
+  </p>
+  <p>
+    On the starting settings, the two shocks do a similar amount of damage in different ways. A
+    new government takes trust from everyone at once; a budget freeze doubles the decline
+    pressure for 15 rounds. Their sizes are assumptions too. Add the same shock with responsiveness at 40% and then at 75%, and compare what
+    the institution can absorb when it listens.
+  </p>
+
   <p class="back-link"><a href="../">&larr; Back to institutions</a></p>
 
   <div class="site-footer">
@@ -174,7 +215,7 @@
   </div>
 
 </div>
-<script src="simulation.js"></script>
+<script src="simulation.js?v=2"></script>
 <script src="../kofi-init.js" defer></script>
 </body>
 </html>
