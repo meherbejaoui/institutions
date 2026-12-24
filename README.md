@@ -12,8 +12,8 @@ alongside the main site at [meherbejaoui.github.io](https://github.com/meherbeja
 - **[`simulation/`](simulation/)**: The Decline Spiral. An agent-based model where a
   hundred agents hold a depletable account of trust; departures remove the capacity the
   institution needed to self-correct, feeding the next round of decline. Sliders control
-  decline pressure, whether voice is actually heard, and how many agents have somewhere
-  else to go.
+  decline pressure, whether voice is actually heard, how many agents have somewhere else to
+  go, and whether those are the most or the least skilled.
 - **[`in-tray/`](in-tray/)**: a playable desk simulation. Approve, refuse, or request
   further documents on a stream of synthetic administrative dossiers, under a hidden payoff
   structure that rewards deferral. The session debrief turns your own choices into a
@@ -26,8 +26,7 @@ alongside the main site at [meherbejaoui.github.io](https://github.com/meherbeja
 ## On accuracy
 
 Every citation on this site is checked against a verifiable source before publication; the
-full trail, including one page-range discrepancy across secondary sources, disclosed rather
-than silently resolved, is in [`REFERENCES.md`](REFERENCES.md). The simulation and the game
+full trail is in [`REFERENCES.md`](REFERENCES.md). The simulation and the game
 are illustrative models built to make a mechanism legible; neither is a fitted or validated
 empirical finding, and both say so on their own pages. The In-Tray's dossiers are entirely
 synthetic, invented for the game and not drawn from any real case file.
