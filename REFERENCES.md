@@ -66,6 +66,16 @@ October 2012 and print publication in April 2013. The finding is described from 
 intention to leave by eight percentage points with no outside options, and raised it by one to
 two points when they were plentiful.
 
+**McDonnell, Erin Metz. "Patchwork Leviathan: How Pockets of Bureaucratic Governance Flourish
+within Institutionally Diverse Developing States." *American Sociological Review* 82, no. 3
+(2017): 476–510.**
+Cited on the [simulation page](simulation/). Title, volume, issue, pages, and dates verified
+against the Crossref record (`doi.org/10.1177/0003122417705874`), which gives online
+publication in May 2017 and print publication in June 2017. The page describes the argument as
+the article's abstract states it: unusually effective units "cluster together scarce
+proto-bureaucratic resources to cultivate durable distinction from the status quo." The
+thresholds in the model are not taken from the article.
+
 ---
 
 ## Limits of these checks

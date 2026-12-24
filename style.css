@@ -28,6 +28,7 @@
   --dot-exited: #4b5a53;
   --dot-ring: #0f1f19;
   --dot-stroke: rgba(15, 31, 25, 0.65);
+  --team-band: #e2f1e8;
   --chart-1: #0b3b2c;
   --chart-2: #18714e;
   --chart-bar: #18714e;
@@ -67,6 +68,7 @@
     --dot-exited: #a9c9b8;
     --dot-ring: #ffffff;
     --dot-stroke: rgba(255, 255, 255, 0.45);
+    --team-band: #0f1f19;
     --chart-1: #ffd400;
     --chart-2: #3cb878;
     --chart-bar: #b4d334;
@@ -92,6 +94,7 @@
   --dot-exited: #a9c9b8;
   --dot-ring: #ffffff;
   --dot-stroke: rgba(255, 255, 255, 0.45);
+  --team-band: #0f1f19;
   --chart-1: #ffd400;
   --chart-2: #3cb878;
   --chart-bar: #b4d334;
@@ -461,6 +464,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 24px
 
 .legend { font-family: var(--sans); font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 1.1rem; flex-wrap: wrap; margin: 0.6rem 0 1.2rem; }
 .legend .dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.35em; vertical-align: -0.05em; }
+.legend .dot.square { border-radius: 0; border: 2px solid var(--text-muted); }
+.legend .dot.band { width: 1.5em; border-radius: 0; background: var(--team-band); border: 1px solid var(--border-strong); }
 .legend .line { display: inline-block; width: 1.5em; height: 0; border-top-width: 3px; border-top-style: solid; margin-right: 0.4em; vertical-align: 0.2em; }
 .legend .line.dashed { border-top-style: dashed; }
 
@@ -495,6 +500,12 @@ canvas { max-width: 100%; display: block; }
   margin-top: 0.6rem;
 }
 
+.shocks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; margin-bottom: 1.2rem; }
+.shocks-title { flex-basis: 100%; font-size: 0.92rem; font-weight: 600; }
+.shocks button { flex: 1 1 auto; font-size: 0.88rem; padding: 0.5rem 0.4rem; min-height: 40px; }
+.shocks button:disabled { opacity: 0.55; cursor: not-allowed; }
+.shocks p { flex-basis: 100%; margin: 0.2rem 0 0; min-height: 3em; font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); }
+
 /* Embedded view (?embed), shown inside an article on meherbejaoui.com. */
 .embedded .skip-link,
 .embedded .site-header,
@@ -512,6 +523,12 @@ canvas { max-width: 100%; display: block; }
 .embedded .stat-row { grid-area: stats; display: grid; grid-template-columns: 1fr 1.1fr 1.35fr 1.1fr 1.1fr 1.1fr; gap: 0.5rem; margin: 0; }
 .embedded #spiral-banner { grid-area: banner; margin: 0; padding: 0.6rem 1rem; font-size: 0.95rem; }
 .embedded .controls-panel { grid-area: controls; position: static; }
+.embedded .control-row { margin-bottom: 0.65rem; }
+.embedded .control-row label { font-size: 0.88rem; }
+.embedded .run-row, .embedded .speed-row { margin-bottom: 0.8rem; }
+.embedded .speed-row { padding-bottom: 0.8rem; }
+.embedded .shocks { margin-bottom: 0.8rem; }
+.embedded .shocks p { margin: 0; }
 .embedded .agents-card { grid-area: agents; }
 .embedded .chart-card { grid-area: chart; }
 .embedded .card { margin: 0; padding: 1rem 1.1rem; }
@@ -520,7 +537,11 @@ canvas { max-width: 100%; display: block; }
 .embedded .stat .value { font-size: 1.15rem; white-space: nowrap; }
 .embedded .legend { gap: 0.35rem 1rem; margin: 0.7rem 0 0; font-size: 0.85rem; }
 .embedded #agents-canvas { max-width: 280px; margin: 0 auto; }
-.embedded #chart-canvas { height: 130px !important; }
+.embedded #chart-canvas { height: 150px !important; }
+/* Legend tooltips centre on the legend, so none runs past the frame. */
+.embedded .legend { position: relative; }
+.embedded .legend .info-tip { position: static; }
+.embedded .legend .tip-text { bottom: 100%; }
 @media (max-width: 599px) {
   .embedded #main { padding: 0.7rem; }
   .embedded .sim-layout {
@@ -530,8 +551,4 @@ canvas { max-width: 100%; display: block; }
   }
   .embedded #spiral-banner { min-height: 4.4em; display: flex; align-items: center; }
   .embedded .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* Legend tooltips centre on the legend, so none runs past the frame. */
-  .embedded .legend { position: relative; }
-  .embedded .legend .info-tip { position: static; }
-  .embedded .legend .tip-text { bottom: 100%; }
 }

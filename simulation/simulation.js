@@ -9,6 +9,24 @@ const N = GRID * GRID;
 const MAX_HISTORY = 400;
 const EXIT_COST = 1.6; // capacity lost when someone of average skill leaves
 
+// Teams: each row of the grid is one team of ten. A fixed number of committed
+// people can be spread over all the teams or gathered in a few of them.
+const TEAMS = N / GRID;
+const COMMITTED = 20;
+const SHELTER_FROM = 0.25; // share of committed people where a team starts to protect itself
+const SHELTER_FULL = 0.5;  // share where the protection is complete
+const SHELTER_VOICE = 0.5; // how far full protection closes the gap to voice always being heard
+// A team still works while at least half its seats are filled and its people
+// keep, on average, this much trust.
+const WORKING_SEATS = GRID / 2;
+const WORKING_TRUST = 35;
+
+// Shocks, both assumptions of about the same total size on default settings:
+// one takes trust at once, the other over several rounds.
+const GOVERNMENT_TRUST_LOSS = 15;
+const FREEZE_ROUNDS = 15;
+const FREEZE_PRESSURE = 2;
+
 class Simulation {
   constructor(params) {
     this.params = params;
@@ -27,6 +45,8 @@ class Simulation {
     for (let i = 0; i < N; i++) {
       this.agents.push({
         id: i,
+        team: Math.floor(i / GRID),
+        committed: false,
         skill: skills[i],
         trust: clamp(gauss(initialTrust, 9), 5, 100),
         outsideDraw: Math.random(),
@@ -40,12 +60,16 @@ class Simulation {
     this.cumVoiceHeard = 0;
     this.cumVoiceIgnored = 0;
     this.spiralRound = null;
+    this.shocks = [];
+    this.freezeUntil = 0;
+    this._seatCommitted();
     this._assignOutsideOptions();
     this._record();
   }
 
   setParams(params) {
     this.params = params;
+    if (this.round === 0) this._seatCommitted();
     this._assignOutsideOptions();
   }
 
@@ -62,6 +86,50 @@ class Simulation {
       .forEach((a, rank) => { a.hasOutsideOption = rank < holders; });
   }
 
+  // Deal the committed people out, one seat at a time, over the first few teams.
+  _seatCommitted() {
+    for (const a of this.agents) a.committed = false;
+    const teams = this.params.committedTeams || TEAMS;
+    for (let k = 0; k < COMMITTED; k++) {
+      this.agents[(k % teams) * GRID + Math.floor(k / teams)].committed = true;
+    }
+  }
+
+  _team(t) { return this.agents.filter((a) => a.team === t && !a.exited); }
+
+  // 0 to 1: how far a team's committed people protect it. Two in ten do
+  // nothing, five in ten protect it fully.
+  shelter(t) {
+    const share = this._team(t).filter((a) => a.committed).length / GRID;
+    const x = clamp((share - SHELTER_FROM) / (SHELTER_FULL - SHELTER_FROM), 0, 1);
+    return x * x * (3 - 2 * x);
+  }
+
+  isWorking(t) {
+    const team = this._team(t);
+    return team.length >= WORKING_SEATS && team.reduce((s, a) => s + a.trust, 0) / team.length >= WORKING_TRUST;
+  }
+
+  workingTeams() {
+    let n = 0;
+    for (let t = 0; t < TEAMS; t++) if (this.isWorking(t)) n++;
+    return n;
+  }
+
+  get freezing() { return this.round < this.freezeUntil; }
+
+  shock(kind) {
+    if (kind === "government") {
+      for (const a of this.agents) {
+        if (!a.exited) a.trust = clamp(a.trust - gauss(GOVERNMENT_TRUST_LOSS, 4), 0, 100);
+      }
+      this.shocks.push({ kind, round: this.round, until: this.round });
+    } else {
+      this.freezeUntil = this.round + FREEZE_ROUNDS;
+      this.shocks.push({ kind, round: this.round, until: this.freezeUntil });
+    }
+  }
+
   // Average skill, 0-100, of a group (null when the group is empty).
   avgSkill(exited) {
     const group = this.agents.filter((a) => a.exited === exited);
@@ -73,6 +141,8 @@ class Simulation {
     this.round++;
     const remaining = this.agents.filter((a) => !a.exited);
     const capFactor = 1 + (1 - this.capacity / 100); // low capacity accelerates decline
+    const freeze = this.round <= this.freezeUntil ? FREEZE_PRESSURE : 1;
+    const shelter = Array.from({ length: TEAMS }, (_, t) => this.shelter(t));
     let exitsThisRound = 0;
     let capacityLost = 0;
     let voiceHeardThisRound = 0;
@@ -80,8 +150,10 @@ class Simulation {
 
     for (const a of remaining) {
       a.lastAction = "none";
-      // Baseline institutional decline pressure on trust.
-      a.trust -= p.declinePressure * capFactor * (0.6 + 0.8 * Math.random());
+      const protection = shelter[a.team];
+      // Baseline institutional decline pressure on trust. Low capacity elsewhere
+      // speeds it up, except where a team is protected.
+      a.trust -= p.declinePressure * freeze * (1 + (capFactor - 1) * (1 - protection)) * (0.6 + 0.8 * Math.random());
       a.trust = clamp(a.trust, 0, 100);
 
       const exitThreshold = 22 + a.loyaltyDraw * 10;
@@ -94,7 +166,7 @@ class Simulation {
         capacityLost += EXIT_COST * exitWeight(a.skill);
       } else if (a.trust < voiceThreshold) {
         a.lastAction = "voice";
-        if (Math.random() < p.responsiveness) {
+        if (Math.random() < p.responsiveness + (1 - p.responsiveness) * SHELTER_VOICE * protection) {
           a.trust = clamp(a.trust + 6, 0, 100);
           this.capacity = clamp(this.capacity + 1.2, 0, this.ceiling);
           voiceHeardThisRound++;
@@ -197,12 +269,23 @@ function drawAgents(canvas, sim) {
   const strokeColor = styles.getPropertyValue("--dot-stroke").trim();
 
   const cell = Math.min(w, h) / GRID;
+  const bandColor = styles.getPropertyValue("--team-band").trim();
+  for (let t = 0; t < TEAMS; t++) {
+    if (!sim.isWorking(t)) continue;
+    ctx.fillStyle = bandColor;
+    ctx.fillRect(0, t * cell + 1.5, GRID * cell, cell - 3);
+  }
+  // A committed person is a square, everyone else a circle.
+  const mark = (a, cx, cy, r) => {
+    ctx.beginPath();
+    if (a.committed) ctx.rect(cx - r * 0.9, cy - r * 0.9, r * 1.8, r * 1.8);
+    else ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  };
   for (const a of sim.agents) {
     const r = cell * (0.16 + 0.21 * a.skill); // dot size shows skill
     const cx = (a.id % GRID) * cell + cell / 2;
     const cy = Math.floor(a.id / GRID) * cell + cell / 2;
-    ctx.beginPath();
-    ctx.arc(cx, cy, a.exited ? r * 0.55 : r, 0, Math.PI * 2);
+    mark(a, cx, cy, a.exited ? r * 0.55 : r);
     ctx.fillStyle = trustColor(a, lowRgb, highRgb, exitedColor);
     ctx.globalAlpha = a.exited ? 0.45 : 1;
     ctx.fill();
@@ -211,8 +294,7 @@ function drawAgents(canvas, sim) {
     ctx.stroke();
     ctx.globalAlpha = 1;
     if (a.lastAction === "voice") {
-      ctx.beginPath();
-      ctx.arc(cx, cy, r + cell * 0.11, 0, Math.PI * 2);
+      mark(a, cx, cy, r + cell * 0.11);
       ctx.strokeStyle = ringColor;
       ctx.lineWidth = 2;
       ctx.stroke();
@@ -261,6 +343,33 @@ function drawChart(canvas, sim) {
   if (n < 2) return;
   const xFor = (i) => pad.l + (i / Math.max(n - 1, 1)) * plotW;
 
+  // Shocks: a line where one hits, a tint for as long as it lasts, and its
+  // name under the axis unless that would run into the one before.
+  let labelEnd = -Infinity;
+  for (const s of sim.shocks) {
+    const x = xFor(s.round);
+    if (s.until > s.round) {
+      ctx.globalAlpha = 0.14;
+      ctx.fillStyle = muted;
+      ctx.fillRect(x, pad.t, xFor(Math.min(s.until, n - 1)) - x, plotH);
+      ctx.globalAlpha = 1;
+    }
+    ctx.strokeStyle = muted;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x, pad.t);
+    ctx.lineTo(x, pad.t + plotH);
+    ctx.stroke();
+    const label = s.kind === "government" ? "new government" : "freeze";
+    const width = ctx.measureText(label).width;
+    const left = clamp(x - width / 2, pad.l, w - width - 2);
+    if (left > labelEnd + 8) {
+      ctx.fillStyle = muted;
+      ctx.fillText(label, left, h - 5);
+      labelEnd = left + width;
+    }
+  }
+
   for (const s of series) {
     const data = sim.history[s.key];
     ctx.beginPath();
@@ -289,6 +398,7 @@ window.addEventListener("DOMContentLoaded", () => {
     outsideOptions: document.getElementById("outsideOptions"),
     skillLink: document.getElementById("skillLink"),
     initialTrust: document.getElementById("initialTrust"),
+    committedTeams: document.getElementById("committedTeams"),
   };
   const outputs = {
     declinePressure: document.getElementById("declinePressure-out"),
@@ -296,7 +406,11 @@ window.addEventListener("DOMContentLoaded", () => {
     outsideOptions: document.getElementById("outsideOptions-out"),
     skillLink: document.getElementById("skillLink-out"),
     initialTrust: document.getElementById("initialTrust-out"),
+    committedTeams: document.getElementById("committedTeams-out"),
   };
+
+  // Slider positions, from spread over every team to gathered in two.
+  const GATHERING = [10, 5, 4, 3, 2];
 
   function readParams() {
     return {
@@ -305,6 +419,7 @@ window.addEventListener("DOMContentLoaded", () => {
       outsideOptions: parseFloat(sliders.outsideOptions.value),
       skillLink: parseFloat(sliders.skillLink.value),
       initialTrust: parseFloat(sliders.initialTrust.value),
+      committedTeams: GATHERING[sliders.committedTeams.value],
     };
   }
 
@@ -317,6 +432,10 @@ window.addEventListener("DOMContentLoaded", () => {
     outputs.skillLink.textContent = linkText;
     sliders.skillLink.setAttribute("aria-valuetext", link === 0 ? "chance alone" : `favors the ${linkText}, strength ${Math.round(Math.abs(link) * 100)}%`);
     outputs.initialTrust.textContent = sliders.initialTrust.value;
+    const teams = GATHERING[sliders.committedTeams.value];
+    const teamsText = teams === TEAMS ? `all ${TEAMS} teams` : `${teams} teams`;
+    outputs.committedTeams.textContent = teamsText;
+    sliders.committedTeams.setAttribute("aria-valuetext", teamsText);
   }
 
   let sim = new Simulation(readParams());
@@ -326,7 +445,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const roundEl = document.getElementById("stat-round");
   const capEl = document.getElementById("stat-capacity");
   const remainEl = document.getElementById("stat-remaining");
-  const exitsEl = document.getElementById("stat-exits");
+  const teamsEl = document.getElementById("stat-teams");
   const skillLeftEl = document.getElementById("stat-skill-left");
   const skillHereEl = document.getElementById("stat-skill-here");
   const spiralBanner = document.getElementById("spiral-banner");
@@ -348,7 +467,7 @@ window.addEventListener("DOMContentLoaded", () => {
     roundEl.textContent = sim.round;
     capEl.textContent = Math.round(sim.capacity);
     remainEl.textContent = sim.agents.filter((a) => !a.exited).length + " / " + N;
-    exitsEl.textContent = sim.cumExits;
+    teamsEl.textContent = sim.workingTeams() + " / " + TEAMS;
     const showSkill = (v) => (v === null ? "\u2013" : Math.round(v));
     skillHereEl.textContent = showSkill(sim.avgSkill(false));
     skillLeftEl.textContent = showSkill(sim.avgSkill(true));
@@ -359,6 +478,34 @@ window.addEventListener("DOMContentLoaded", () => {
     } else {
       setBanner("");
     }
+    renderShocks();
+  }
+
+  const shockButtons = {
+    government: document.getElementById("shock-government"),
+    freeze: document.getElementById("shock-freeze"),
+  };
+  const shockStatus = document.getElementById("shock-status");
+
+  function renderShocks() {
+    const over = sim.round === 0 || sim.round >= MAX_HISTORY - 1;
+    shockButtons.government.disabled = over;
+    shockButtons.freeze.disabled = over || sim.freezing;
+    const last = sim.shocks[sim.shocks.length - 1];
+    const text = !last
+      ? "Start a run, then add a shock at any point."
+      : last.kind === "government"
+        ? `Round ${last.round}: new government. Everyone still here lost about ${GOVERNMENT_TRUST_LOSS} trust.`
+        : sim.freezing
+          ? `Round ${last.round}: budget freeze. Decline pressure doubles until round ${last.until}.`
+          : `The budget freeze ran from round ${last.round} to round ${last.until}.`;
+    if (shockStatus.textContent !== text) shockStatus.textContent = text;
+  }
+  for (const kind of Object.keys(shockButtons)) {
+    shockButtons[kind].addEventListener("click", () => {
+      sim.shock(kind);
+      render();
+    });
   }
 
   function tick() {
@@ -397,7 +544,10 @@ window.addEventListener("DOMContentLoaded", () => {
   for (const key of Object.keys(sliders)) {
     sliders[key].addEventListener("input", () => {
       syncOutputs();
-      sim.setParams(readParams());
+      // Starting trust and seating are fixed once a run begins; before that, show them at once.
+      if (sim.round === 0 && key === "initialTrust") sim = new Simulation(readParams());
+      else sim.setParams(readParams());
+      if (sim.round === 0) render();
     });
   }
 

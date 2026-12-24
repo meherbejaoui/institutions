@@ -62,6 +62,12 @@
         </select>
       </label>
 
+      <div class="shocks" role="group" aria-label="Add a shock">
+        <span class="shocks-title" aria-hidden="true">Add a shock</span>
+        <button id="shock-government" type="button" disabled>New government</button>
+        <button id="shock-freeze" type="button" disabled>Budget freeze</button>
+        <p id="shock-status" role="status">Start a run, then add a shock at any point.</p>
+      </div>
       <div class="control-row">
         <label for="declinePressure">
           <span class="label-text">Systemic decline pressure<span class="info-tip" tabindex="0" aria-label="Systemic decline pressure: how fast trust erodes institution-wide each round, independent of any single person's choices."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">How fast trust erodes institution-wide each round, independent of any single person's choices.</span></span></span>
@@ -90,12 +96,19 @@
         </label>
         <input type="range" id="skillLink" min="-1" max="1" step="0.1" value="0.7">
       </div>
-      <div class="control-row" style="margin-bottom:0;">
+      <div class="control-row">
         <label for="initialTrust">
-          <span class="label-text">Starting trust<span class="info-tip" tabindex="0" aria-label="Starting trust: how much trust everyone begins with, before any decline happens."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">How much trust everyone begins with, before any decline happens.</span></span></span>
+          <span class="label-text">Starting trust<span class="info-tip" tabindex="0" aria-label="Starting trust: how much trust everyone begins with, before any decline happens. During a run, a change waits for Reset."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">How much trust everyone begins with, before any decline happens. During a run, a change waits for Reset.</span></span></span>
           <output id="initialTrust-out">75</output>
         </label>
         <input type="range" id="initialTrust" min="30" max="95" step="1" value="75">
+      </div>
+      <div class="control-row" style="margin-bottom:0;">
+        <label for="committedTeams">
+          <span class="label-text">Committed people sit in<span class="info-tip" tabindex="0" aria-label="Committed people sit in: the same 20 committed people, spread over every team or gathered in a few. During a run, a change waits for Reset."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">The same 20 committed people, spread over every team or gathered in a few. During a run, a change waits for Reset.</span></span></span>
+          <output id="committedTeams-out">all 10 teams</output>
+        </label>
+        <input type="range" id="committedTeams" min="0" max="4" step="1" value="0">
       </div>
     </div>
 
@@ -104,7 +117,7 @@
         <div class="stat"><div class="label">Round</div><div class="value" id="stat-round">0</div></div>
         <div class="stat"><div class="label">Institutional capacity</div><div class="value" id="stat-capacity">100</div></div>
         <div class="stat"><div class="label">Still here</div><div class="value" id="stat-remaining">100 / 100</div></div>
-        <div class="stat"><div class="label">Cumulative exits</div><div class="value" id="stat-exits">0</div></div>
+        <div class="stat"><div class="label">Teams still working</div><div class="value" id="stat-teams">10 / 10</div></div>
         <div class="stat"><div class="label">Avg. skill, still here</div><div class="value" id="stat-skill-here">50</div></div>
         <div class="stat"><div class="label">Avg. skill, exited</div><div class="value" id="stat-skill-left">&ndash;</div></div>
       </div>
@@ -112,11 +125,13 @@
       <div id="spiral-banner" class="note" hidden role="status"></div>
 
       <div class="card agents-card">
-        <canvas id="agents-canvas" role="img" aria-label="Grid of 100 agents colored by trust level and sized by skill" style="width:100%; height:280px;"></canvas>
+        <canvas id="agents-canvas" role="img" aria-label="Grid of 100 agents in ten rows, one row for each team, colored by trust level and sized by skill. Committed people are squares, and the row of a team that still works is shaded." style="width:100%; height:280px;"></canvas>
         <div class="legend">
           <span><span class="dot" style="background:var(--dot-high); border:1px solid var(--dot-stroke)"></span>high trust<span class="info-tip" tabindex="0" aria-label="High trust: this agent's trust in the institution is still relatively intact."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent's trust in the institution is still relatively intact.</span></span></span>
           <span><span class="dot" style="background:var(--dot-low); border:1px solid var(--dot-stroke)"></span>low trust<span class="info-tip" tabindex="0" aria-label="Low trust: this agent's trust has drained close to the point of leaving or speaking up."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent's trust has drained close to the point of leaving or speaking up.</span></span></span>
           <span>larger dot, more skill<span class="info-tip" tabindex="0" aria-label="Larger dot: this agent has more skill, so the institution loses more capacity if they leave."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent has more skill, so the institution loses more capacity if they leave.</span></span></span>
+          <span><span class="dot square"></span>committed<span class="info-tip" tabindex="0" aria-label="Committed: this agent is one of 20 committed people. Enough of them in one team can protect it."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent is one of 20 committed people. Enough of them in one team can protect it.</span></span></span>
+          <span><span class="dot band"></span>team still working<span class="info-tip" tabindex="0" aria-label="Team still working: each row is a team of ten. It still works while at least half its seats are filled and its people keep enough trust."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">Each row is a team of ten. It still works while at least half its seats are filled and its people keep enough trust.</span></span></span>
           <span><span class="dot" style="background:var(--dot-exited); opacity:.6"></span>exited<span class="info-tip" tabindex="0" aria-label="Exited: this agent left the institution once trust ran out and an outside option was available."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent left the institution once trust ran out and an outside option was available.</span></span></span>
           <span><span class="dot" style="border:2px solid var(--dot-ring); background:transparent"></span>voiced this round<span class="info-tip" tabindex="0" aria-label="Voiced this round: this agent raised a problem instead of leaving or staying silent."><span aria-hidden="true">?</span><span class="tip-text" aria-hidden="true">This agent raised a problem instead of leaving or staying silent.</span></span></span>
         </div>
@@ -162,6 +177,30 @@
     because the people able to leave did. Then keep everything else the same, press Reset, and
     move "Who gets outside options" from one end to the other. A similar number of people can
     leave, but the institution loses far more when they are the most skilled.
+  </p>
+
+  <h2>Teams and shocks</h2>
+  <p>
+    Each row of the grid is a team of ten, and 20 of the 100 people are committed. At first they
+    are spread out, two in each team, which is too few to change anything. Gather them, and
+    once a team has enough of them it protects itself: raising a problem there is more likely
+    to lead to a fix, and the decline of the rest of the institution no longer speeds up its
+    own. The idea comes from Erin Metz McDonnell's study of unusually effective units inside
+    weak states, which cluster together scarce resources to stay distinct from what surrounds
+    them
+    (<a href="https://doi.org/10.1177/0003122417705874">McDonnell 2017</a>). How many committed
+    people a team needs, and how far they protect it, are assumptions of this model.
+  </p>
+  <p>
+    Try gathering the 20 in four teams. On the starting settings the spiral comes much later,
+    and in some runs not at all. Then gather them in two: those teams hold, but too few others
+    are protected, and the institution usually spirals sooner than it does with four.
+  </p>
+  <p>
+    The two shocks do a similar amount of damage in different ways. A new government
+    takes trust from everyone at once; a budget freeze doubles the decline pressure for 15
+    rounds. Add the same shock with responsiveness at 40% and then at 75%, and compare what
+    the institution can absorb when it listens.
   </p>
 
   <p class="back-link"><a href="../">&larr; Back to institutions</a></p>
