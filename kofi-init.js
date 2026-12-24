@@ -6,6 +6,9 @@
    which renders Ko-fi's own floating button in roughly the same spot; this
    placeholder then removes itself. */
 (function () {
+  // The article around an embedded page has its own button.
+  if (document.documentElement.classList.contains("embedded")) return;
+
   // Reserves room in normal document flow so the fixed, viewport-pinned
   // button never sits on top of content underneath it.
   var SPACER_HEIGHT = 76;
