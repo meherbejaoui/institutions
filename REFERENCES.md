@@ -61,8 +61,10 @@ Exit in the Federal Service." *Journal of Public Administration Research and The
 (2013): 223–245.**
 Cited on the [simulation page](simulation/). Volume, issue, pages, and dates verified against
 the Crossref record (`doi.org/10.1093/jopart/mus044`), which gives online publication in
-October 2012 and print publication in April 2013. The finding is described from the published
-abstract, as indexed by OpenAlex.
+October 2012 and print publication in April 2013. The finding is described from the full text
+(pp. 237–239): one step more agency-specific expertise lowered the likelihood of reporting an
+intention to leave by eight percentage points with no outside options, and raised it by one to
+two points when they were plentiful.
 
 ---
 

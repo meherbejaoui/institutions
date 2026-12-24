@@ -302,7 +302,7 @@ function drawDurationChart(canvas, durations) {
 
   if (durations.length === 0) {
     ctx.fillStyle = muted;
-    ctx.font = "12px sans-serif";
+    ctx.font = "13px Overpass, sans-serif";
     ctx.fillText("No cleared files this session.", pad.l + 8, pad.t + plotH / 2);
     return;
   }
@@ -329,7 +329,7 @@ function drawDurationChart(canvas, durations) {
   });
 
   ctx.fillStyle = muted;
-  ctx.font = "11px sans-serif";
+  ctx.font = "12px Overpass, sans-serif";
   ctx.fillText("0", pad.l - 2, pad.t + plotH + 14);
   ctx.fillText(String(maxD) + " rounds", pad.l + plotW - 50, pad.t + plotH + 14);
 }

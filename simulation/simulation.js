@@ -169,9 +169,8 @@ function hexToRgb(hex) {
   return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
 }
 
-// Colorblind-safe diverging scale (Okabe-Ito orange -> blue) instead of
-// a red/green gradient, which is indistinguishable under most forms of
-// color vision deficiency.
+// Dark to light within one hue family, so the scale still reads in
+// grayscale and under most forms of color vision deficiency.
 function trustColor(a, low, high, exitedColor) {
   if (a.exited) return exitedColor;
   const t = a.trust / 100;
@@ -199,7 +198,7 @@ function drawAgents(canvas, sim) {
 
   const cell = Math.min(w, h) / GRID;
   for (const a of sim.agents) {
-    const r = cell * (0.17 + 0.23 * a.skill); // dot size shows skill
+    const r = cell * (0.16 + 0.21 * a.skill); // dot size shows skill
     const cx = (a.id % GRID) * cell + cell / 2;
     const cy = Math.floor(a.id / GRID) * cell + cell / 2;
     ctx.beginPath();
@@ -213,9 +212,9 @@ function drawAgents(canvas, sim) {
     ctx.globalAlpha = 1;
     if (a.lastAction === "voice") {
       ctx.beginPath();
-      ctx.arc(cx, cy, r + cell * 0.07, 0, Math.PI * 2);
+      ctx.arc(cx, cy, r + cell * 0.11, 0, Math.PI * 2);
       ctx.strokeStyle = ringColor;
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2;
       ctx.stroke();
     }
   }
@@ -237,7 +236,7 @@ function drawChart(canvas, sim) {
   const border = styles.getPropertyValue("--border").trim();
   const muted = styles.getPropertyValue("--text-muted").trim();
   const chart2 = styles.getPropertyValue("--chart-2").trim();
-  const dotHigh = styles.getPropertyValue("--dot-high").trim();
+  const chart1 = styles.getPropertyValue("--chart-1").trim();
 
   ctx.strokeStyle = border;
   ctx.lineWidth = 1;
@@ -248,15 +247,15 @@ function drawChart(canvas, sim) {
   ctx.stroke();
 
   ctx.fillStyle = muted;
-  ctx.font = "11px sans-serif";
+  ctx.font = "12px Overpass, sans-serif";
   ctx.fillText("100", 2, pad.t + 4);
   ctx.fillText("0", 10, pad.t + plotH + 4);
 
   // Dash pattern is a second, non-color encoding for the two series,
   // so the lines stay distinguishable independent of color vision.
   const series = [
-    { key: "capacity", color: chart2, max: 100, dash: [] },
-    { key: "avgTrust", color: dotHigh, max: 100, dash: [6, 4] },
+    { key: "capacity", color: chart1, max: 100, dash: [] },
+    { key: "avgTrust", color: chart2, max: 100, dash: [6, 4] },
   ];
   const n = sim.history.capacity.length;
   if (n < 2) return;
@@ -397,4 +396,6 @@ window.addEventListener("DOMContentLoaded", () => {
   syncOutputs();
   render();
   window.addEventListener("resize", render);
+  window.addEventListener("themechange", render);
+  document.fonts?.ready.then(render);
 });

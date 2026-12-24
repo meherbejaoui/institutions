@@ -34,7 +34,8 @@ synthetic, invented for the game and not drawn from any real case file.
 ## Stack
 
 Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no dependencies,
-deliberately, so the whole site stays inspectable and durable. Served as a GitHub Pages
+deliberately, so the whole site stays inspectable and durable. The look follows the Meher
+Evergreen design system, with its two typefaces, Besley and Overpass, served from `fonts/`. Served as a GitHub Pages
 project site, inheriting the custom domain configured on the main site.
 
 ```
@@ -42,6 +43,7 @@ institutions/
 ├── index.html          landing page
 ├── style.css            shared design system
 ├── theme.js              light/dark toggle
+├── fonts/                Besley and Overpass
 ├── simulation/           project 1
 ├── in-tray/               project 2
 ├── reading-map/           project 3
@@ -64,4 +66,5 @@ then open `http://localhost:8000/`.
 This repository is dual-licensed. Code (HTML, CSS, and JavaScript) is
 licensed under [GPLv3](LICENSE). Written content (this README,
 [`REFERENCES.md`](REFERENCES.md), and the in-page prose across the site) is
-licensed under [CC BY-NC-SA 4.0](LICENSE-CONTENT.md).
+licensed under [CC BY-NC-SA 4.0](LICENSE-CONTENT.md). The typefaces in `fonts/` keep
+their own license, the SIL Open Font License 1.1.
