@@ -334,6 +334,14 @@ window.addEventListener("DOMContentLoaded", () => {
   const resetBtn = document.getElementById("reset-btn");
   const speedSelect = document.getElementById("speed-select");
 
+  // The embedded view keeps the banner in place from the start, so the article
+  // around it does not jump when a spiral is reached.
+  const embedded = document.documentElement.classList.contains("embedded");
+  function setBanner(text) {
+    spiralBanner.hidden = !text;
+    if (spiralBanner.textContent !== text) spiralBanner.textContent = text;
+  }
+
   function render() {
     drawAgents(agentsCanvas, sim);
     drawChart(chartCanvas, sim);
@@ -345,11 +353,11 @@ window.addEventListener("DOMContentLoaded", () => {
     skillHereEl.textContent = showSkill(sim.avgSkill(false));
     skillLeftEl.textContent = showSkill(sim.avgSkill(true));
     if (sim.spiralRound !== null) {
-      spiralBanner.hidden = false;
-      spiralBanner.textContent =
-        `Spiral reached at round ${sim.spiralRound}: exits have outpaced the institution's capacity to recover.`;
+      setBanner(`Spiral reached at round ${sim.spiralRound}: exits have outpaced the institution's capacity to recover.`);
+    } else if (embedded) {
+      setBanner(sim.round === 0 ? "Press Run to start. You can move the sliders while it runs." : "No spiral so far.");
     } else {
-      spiralBanner.hidden = true;
+      setBanner("");
     }
   }
 

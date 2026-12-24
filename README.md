@@ -42,7 +42,7 @@ project site, inheriting the custom domain configured on the main site.
 institutions/
 ├── index.html          landing page
 ├── style.css            shared design system
-├── theme.js              light/dark toggle
+├── theme.js              light/dark toggle and the embedded view (?embed)
 ├── fonts/                Besley and Overpass
 ├── simulation/           project 1
 ├── in-tray/               project 2
