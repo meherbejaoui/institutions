@@ -7,6 +7,7 @@
 const GRID = 10;
 const N = GRID * GRID;
 const MAX_HISTORY = 400;
+const LAST_ROUND = MAX_HISTORY - 1; // round 0 is the first entry in the history
 const EXIT_COST = 1.6; // capacity lost when someone of average skill leaves
 
 // Teams: each row of the grid is one team of ten. A fixed number of committed
@@ -125,7 +126,7 @@ class Simulation {
       }
       this.shocks.push({ kind, round: this.round, until: this.round });
     } else {
-      this.freezeUntil = this.round + FREEZE_ROUNDS;
+      this.freezeUntil = Math.min(this.round + FREEZE_ROUNDS, LAST_ROUND);
       this.shocks.push({ kind, round: this.round, until: this.freezeUntil });
     }
   }
@@ -270,10 +271,14 @@ function drawAgents(canvas, sim) {
 
   const cell = Math.min(w, h) / GRID;
   const bandColor = styles.getPropertyValue("--team-band").trim();
+  const bandEdge = styles.getPropertyValue("--chart-2").trim();
   for (let t = 0; t < TEAMS; t++) {
     if (!sim.isWorking(t)) continue;
     ctx.fillStyle = bandColor;
     ctx.fillRect(0, t * cell + 1.5, GRID * cell, cell - 3);
+    ctx.strokeStyle = bandEdge;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.5, t * cell + 1.5, GRID * cell - 1, cell - 3);
   }
   // A committed person is a square, everyone else a circle.
   const mark = (a, cx, cy, r) => {
@@ -461,6 +466,11 @@ window.addEventListener("DOMContentLoaded", () => {
     if (spiralBanner.textContent !== text) spiralBanner.textContent = text;
   }
 
+  // A finished run waits for Reset.
+  function isOver() {
+    return sim.round >= LAST_ROUND || sim.agents.every((a) => a.exited);
+  }
+
   function render() {
     drawAgents(agentsCanvas, sim);
     drawChart(chartCanvas, sim);
@@ -478,6 +488,7 @@ window.addEventListener("DOMContentLoaded", () => {
     } else {
       setBanner("");
     }
+    playBtn.disabled = isOver();
     renderShocks();
   }
 
@@ -488,9 +499,9 @@ window.addEventListener("DOMContentLoaded", () => {
   const shockStatus = document.getElementById("shock-status");
 
   function renderShocks() {
-    const over = sim.round === 0 || sim.round >= MAX_HISTORY - 1;
-    shockButtons.government.disabled = over;
-    shockButtons.freeze.disabled = over || sim.freezing;
+    const idle = sim.round === 0 || isOver();
+    shockButtons.government.disabled = idle;
+    shockButtons.freeze.disabled = idle || sim.freezing;
     const last = sim.shocks[sim.shocks.length - 1];
     const text = !last
       ? "Start a run, then add a shock at any point."
@@ -511,10 +522,7 @@ window.addEventListener("DOMContentLoaded", () => {
   function tick() {
     sim.step();
     render();
-    const alive = sim.agents.some((a) => !a.exited);
-    if (sim.round >= MAX_HISTORY - 1 || !alive) {
-      stop();
-    }
+    if (isOver()) stop();
   }
 
   function speedMs() {

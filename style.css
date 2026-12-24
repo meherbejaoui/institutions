@@ -465,7 +465,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 24px
 .legend { font-family: var(--sans); font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 1.1rem; flex-wrap: wrap; margin: 0.6rem 0 1.2rem; }
 .legend .dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.35em; vertical-align: -0.05em; }
 .legend .dot.square { border-radius: 0; border: 2px solid var(--text-muted); }
-.legend .dot.band { width: 1.5em; border-radius: 0; background: var(--team-band); border: 1px solid var(--border-strong); }
+.legend .dot.band { width: 1.5em; border-radius: 0; background: var(--team-band); border: 1px solid var(--chart-2); }
 .legend .line { display: inline-block; width: 1.5em; height: 0; border-top-width: 3px; border-top-style: solid; margin-right: 0.4em; vertical-align: 0.2em; }
 .legend .line.dashed { border-top-style: dashed; }
 
@@ -538,7 +538,7 @@ canvas { max-width: 100%; display: block; }
 .embedded .legend { gap: 0.35rem 1rem; margin: 0.7rem 0 0; font-size: 0.85rem; }
 .embedded #agents-canvas { max-width: 280px; margin: 0 auto; }
 .embedded #chart-canvas { height: 150px !important; }
-/* Legend tooltips centre on the legend, so none runs past the frame. */
+/* Legend tooltips center on the legend, so none runs past the frame. */
 .embedded .legend { position: relative; }
 .embedded .legend .info-tip { position: static; }
 .embedded .legend .tip-text { bottom: 100%; }
