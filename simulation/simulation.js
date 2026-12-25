@@ -9,6 +9,7 @@ const N = GRID * GRID;
 const MAX_HISTORY = 400;
 const LAST_ROUND = MAX_HISTORY - 1; // round 0 is the first entry in the history
 const EXIT_COST = 1.6; // capacity lost when someone of average skill leaves
+const TEAMMATE_TRUST_LOSS = 2; // trust each remaining teammate loses when someone leaves
 
 // Teams: each row of the grid is one team of ten. A fixed number of committed
 // people can be spread over all the teams or gathered in a few of them.
@@ -23,7 +24,8 @@ const WORKING_SEATS = GRID / 2;
 const WORKING_TRUST = 35;
 
 // Shocks, both assumptions of about the same total size on default settings:
-// one takes trust at once, the other over several rounds.
+// one takes trust at once, the other over several rounds. Both are severe on
+// purpose, so that their effect is easy to see.
 const GOVERNMENT_TRUST_LOSS = 15;
 const FREEZE_ROUNDS = 15;
 const FREEZE_PRESSURE = 2;
@@ -146,6 +148,7 @@ class Simulation {
     const shelter = Array.from({ length: TEAMS }, (_, t) => this.shelter(t));
     let exitsThisRound = 0;
     let capacityLost = 0;
+    const exitsInTeam = new Array(TEAMS).fill(0);
     let voiceHeardThisRound = 0;
     let voiceIgnoredThisRound = 0;
 
@@ -164,6 +167,7 @@ class Simulation {
         a.exited = true;
         a.lastAction = "exit";
         exitsThisRound++;
+        exitsInTeam[a.team]++;
         capacityLost += EXIT_COST * exitWeight(a.skill);
       } else if (a.trust < voiceThreshold) {
         a.lastAction = "voice";
@@ -176,6 +180,12 @@ class Simulation {
           voiceIgnoredThisRound++;
         }
       }
+    }
+
+    // Leaving is contagious: each exit costs the teammates who stay some trust,
+    // which they carry into the next round.
+    for (const a of remaining) {
+      if (!a.exited) a.trust = clamp(a.trust - TEAMMATE_TRUST_LOSS * exitsInTeam[a.team], 0, 100);
     }
 
     // Each exit permanently removes a slice of self-correcting capacity, larger
