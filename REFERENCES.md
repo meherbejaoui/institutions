@@ -76,6 +76,43 @@ the article's abstract states it: unusually effective units "cluster together sc
 proto-bureaucratic resources to cultivate durable distinction from the status quo." The
 thresholds in the model are not taken from the article.
 
+**Meier, Kenneth J., and Xiaoyang Xu. "Critical Thoughts about Critical Mass in Representative
+Bureaucracy: A Theoretical Exploration and Empirical Illustration." *Governance* 36, no. 3
+(2023): 887–907.**
+Cited on the [simulation page](simulation/). Volume, issue, pages, and dates verified against
+the Crossref record (`doi.org/10.1111/gove.12711`); the article appeared online in 2022 and in
+print in July 2023. Described from the full text. The range on the page comes from the studies
+the article reviews (pp. 889–890): 16%–26% of school principals, 20% of teachers, and 40% of
+teachers, alongside studies that find no critical mass is needed. The model's own threshold is
+not taken from the article.
+
+**Felps, Will, Terence R. Mitchell, David R. Hekman, Thomas W. Lee, Brooks C. Holtom, and Wendy
+S. Harman. "Turnover Contagion: How Coworkers' Job Embeddedness and Job Search Behaviors
+Influence Quitting." *Academy of Management Journal* 52, no. 3 (2009): 545–561.**
+Cited on the [simulation page](simulation/). Volume, issue, pages, and date verified against the
+Crossref record (`doi.org/10.5465/amj.2009.41331075`). Described from the full text: coworkers'
+attachment to their jobs predicted quitting in both companies, and coworkers' job search was
+measured only in the second, a bank, where it mediated that link. The trust each exit costs in
+the model is not taken from the article.
+
+**Langbein, Laura, and Edmund C. Stazyk. "The Anatomy of Retention in the U.S. Federal
+Government: Exit, Voice, or Money?" *International Public Management Journal* 21, no. 1 (2018):
+33–52.**
+Cited on the [simulation page](simulation/). Volume, issue, pages, and date verified against the
+Crossref record (`doi.org/10.1080/10967494.2017.1325806`); the article appeared online in 2017.
+Described from the full text of the accepted version. The survey dates from 2005 and measures
+intentions at one moment, so it cannot show cause. The clustering is statistically significant
+for moving to another agency, not for leaving federal employment, and the page says only the
+former.
+
+**Resh, William G., Yongjin Ahn, Weijie Wang, and Keunyoung Eli Lee. "Employee Turnover Effects
+of the 2018–2019 United States Federal Government Shutdown." *Public Administration Review* 85,
+no. 6 (2025): 1682–1696.**
+Cited on the [simulation page](simulation/). Volume, issue, pages, and date verified against the
+Crossref record (`doi.org/10.1111/puar.70032`). Described from the full text (p. 1689): total
+separations rose by 0.532 percentage points, 19% over their average, in agencies that were shut
+down compared with those that were not. The shocks in the model are not fitted to this figure.
+
 ---
 
 ## Limits of these checks

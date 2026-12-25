@@ -11,7 +11,8 @@ alongside the main site at [meherbejaoui.github.io](https://github.com/meherbeja
 
 - **[`simulation/`](simulation/)**: The Decline Spiral. An agent-based model where a
   hundred agents hold a depletable account of trust; departures remove the capacity the
-  institution needed to self-correct, feeding the next round of decline. Sliders control
+  institution needed to self-correct and cost teammates some trust, feeding the next round of
+  decline. Sliders control
   decline pressure, whether voice is actually heard, how many agents have somewhere else to
   go, whether those are the most or the least skilled, and whether the same few committed
   people are spread over every team or gathered in a few. Two buttons add a shock during a
